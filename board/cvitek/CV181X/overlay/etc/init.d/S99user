@@ -8,20 +8,20 @@ export SYSTEMPATH=/mnt/system/
 
 case "$1" in
   start)
-        echo "init mpp system..."
-        if [ -d $SYSTEMPATH/ko ]; then
-                sh $SYSTEMPATH/ko/loadsystemko.sh
-        fi
+        #echo "init mpp system..."
+        #if [ -d $SYSTEMPATH/ko ]; then
+        #        sh $SYSTEMPATH/ko/loadsystemko.sh
+        #fi
 
         echo "Starting app..."
-        if [ -f $USERDATAPATH/auto.sh ]; then
+        if [ -f $SYSTEMPATH/auto.sh ]; then
                 usleep 30000
-                . $USERDATAPATH/auto.sh &
+                . $SYSTEMPATH/auto.sh
 		exit 1
         fi
-	if [ -f $SYSTEMPATH/auto.sh ]; then
+	if [ -f $USERDATAPATH/auto.sh ]; then
                 usleep 30000
-                . $SYSTEMPATH/auto.sh &
+                . $USERDATAPATH/auto.sh
         fi
         ;;
   stop)

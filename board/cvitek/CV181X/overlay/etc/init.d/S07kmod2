@@ -1,0 +1,14 @@
+#!/bin/sh
+
+if [ "$1" = "start" ]
+then
+	. /etc/profile
+	printf "load kernel module: "
+	cd /mnt/system/ko/
+	insmod cv181x_wdt.ko
+	insmod cv181x_clock_cooling.ko
+	insmod cv181x_rtc.ko
+	insmod cv181x_mon.ko
+	echo "OK"
+	exit 0
+fi

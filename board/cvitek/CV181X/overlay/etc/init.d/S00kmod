@@ -1,0 +1,31 @@
+#!/bin/sh
+
+if [ "$1" = "start" ]
+then
+	. /etc/profile
+	printf "init mpp system..."
+	cd /mnt/system/ko/
+	insmod cv181x_sys.ko
+	insmod cv181x_base.ko
+	insmod cv181x_rtos_cmdqu.ko # optional for RTOS core
+	insmod cv181x_fast_image.ko # optional for RTOS core
+	insmod cvi_mipi_rx.ko
+	insmod snsr_i2c.ko
+	insmod cv181x_vi.ko
+	insmod cv181x_vpss.ko
+	insmod cv181x_dwa.ko
+	insmod cv181x_vo.ko
+	insmod cv181x_mipi_tx.ko
+	insmod cv181x_rgn.ko
+	insmod cv181x_tpu.ko
+	insmod cv181x_vcodec.ko
+	insmod cv181x_jpeg.ko
+	insmod cvi_vc_driver.ko MaxVencChnNum=9 MaxVdecChnNum=9
+	insmod cv181x_ive.ko
+	insmod cv181x_pwm.ko
+	insmod cv181_saradc.ko
+#	insmod soph_wiegand.ko # uncomment it if want use wiegand
+	dmesg -n 4
+	echo "OK"
+	exit 0
+fi
