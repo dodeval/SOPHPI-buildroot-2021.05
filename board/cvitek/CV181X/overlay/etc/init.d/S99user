@@ -17,7 +17,6 @@ case "$1" in
         if [ -f $SYSTEMPATH/auto.sh ]; then
                 usleep 30000
                 . $SYSTEMPATH/auto.sh
-		exit 1
         fi
 	if [ -f $USERDATAPATH/auto.sh ]; then
                 usleep 30000
