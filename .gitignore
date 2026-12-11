@@ -14,5 +14,3 @@
 *~
 *.pyc
 
-# add for cvitek board
- board/cvitek/
