@@ -6,7 +6,8 @@ if i2cdetect -y -r 1 0x3b 0x3b 2>/dev/null | grep -q "3b"; then
 fi
 
 if [ -f "/root/sample_tracker" ];then
-   /root/sample_tracker
+   cd /root || exit 1
+   ./sample_tracker
 else
    exit 1
 fi
